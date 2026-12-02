@@ -1,0 +1,64 @@
+main section.solutions_list {
+    height: auto;
+}
+
+.solutions_list {
+    .row {
+        margin-bottom: 100px;
+    }
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 0;
+        padding-left: 80px;
+        position: relative;
+        span {
+            font-size: 4.5rem;
+            font-weight: 800;
+            font-family: "Roboto Condensed", "Roboto", sans-serif;
+            position: absolute;
+            left: 0;
+            bottom: -16px;
+        }
+    }
+    ul {
+        list-style-type: none;
+        li {
+            font-size: 1.125rem;
+            padding: 12px 0;
+            border-bottom: 1px solid $light-gray;
+            position: relative;
+            a {
+                color: $main-gray;
+                font-family: "Roboto", sans-serif;
+                // text-decoration: none;
+                transition: 0s;
+                padding-right: 20px;
+                &:hover {
+                    color: black;
+                }
+            }
+            &::after {
+                content:"";
+                @include size(20px,20px);
+                position: absolute;
+                top: 50%;
+                right: 0%;
+                transform: translateY(-50%);
+                background:  center / contain no-repeat url('../img/icon/line_arrow_right.svg');
+            }
+        }
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .solutions_list {
+        h1 {
+            padding-left: 64px;
+            font-size: 1.75rem;
+            span {
+                font-size: 3.3rem;
+                bottom: -11px;
+            }
+        }
+    }
+}

@@ -1,0 +1,29 @@
+.animate_box .text.two {
+    bottom: -225px;
+}
+.content_box .text_box p:not(:last-child) {
+    margin-bottom: 12px;
+}
+.content_box .text_box p {
+    line-height: 1.6;
+}
+@media (max-width: 1399.98px) {
+    .animate_box .text.two {
+        bottom: -140px;
+    }
+    /* 修復因字距跑板問題 */
+    .service .container {
+        width: 980px;
+    }
+
+
+}
+
+@media (max-width: 768px) {
+    .animate_box .text.two {
+        bottom: -140px;
+    }
+    .service .container {
+        width: 100%;
+    }
+}

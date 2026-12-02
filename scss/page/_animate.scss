@@ -1,0 +1,48 @@
+@mixin animateImgBoxBefore($d:0) {
+    animation-name: imgBoxBefore;
+    animation-duration: 1s;
+    animation-delay: 0.5s;
+    animation-fill-mode: both;
+}
+@mixin animateImgBoxAfter($d:0) {
+    animation-name: imgBoxAfter;
+    animation-duration: 1s;
+    animation-delay: 0.7s;
+    animation-fill-mode: both;
+}
+
+@keyframes imgBoxBefore {
+    0% {
+        transform: scaleX(0);
+    }
+    40% {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+    70% {
+        transform: scaleX(1);
+        transform-origin: right;
+    }
+    100% {
+        transform: scaleX(0);
+        transform-origin: right;
+    }
+}
+
+@keyframes imgBoxAfter {
+    0% {
+        transform: scaleX(1);
+    }
+    40% {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+    70% {
+        transform: scaleX(1);
+        transform-origin: right;
+    }
+    100% {
+        transform: scaleX(0);
+        transform-origin: right;
+    }
+}

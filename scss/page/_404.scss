@@ -1,0 +1,44 @@
+main section.error {
+    height: calc(100vh - 140px);
+    margin-bottom: 0px !important;
+  
+}
+.error {
+    margin-top: -30px;
+    .container {
+        @include dflexCenter;
+        img {
+            margin-bottom: 8px;
+        }
+        p {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+        .negative_btn.back  {
+            margin: 0px auto 0;
+        }
+    }   
+}
+
+@include media-breakpoint-down(lg) {
+    main section.error {
+        margin-bottom: 0px !important;
+    }
+}
+@include media-breakpoint-down(sm) {
+    main section.error {
+        height: calc(100vh - 100px);
+        margin-bottom: 0px !important;
+    }
+    .error {
+        .container p {
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+        img {
+            max-width: 320px;
+            width: 80vw;
+        }
+
+    }
+}

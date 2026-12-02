@@ -1,0 +1,268 @@
+main section.service {
+    height: auto;
+
+}
+
+.service {
+
+    .head {
+        align-items: flex-end;
+        margin-bottom: 70px;
+
+        .img_box {
+            background-color: rgba(0, 0, 0, 0);
+
+            img {
+                width: 100%;
+            }
+
+            &::before {
+                content: "";
+                @include size(100%, 100%);
+                z-index: 2;
+                position: absolute;
+                top: 0%;
+                left: 0%;
+                background-color: #f18700;
+                transform-origin: left;
+                @include animateImgBoxBefore;
+
+            }
+
+            &::after {
+                content: "";
+                @include size(100%, 100%);
+                z-index: 1;
+                position: absolute;
+                top: 0%;
+                left: 0%;
+                background-color: rgb(255, 255, 255);
+                transform-origin: left;
+
+                @include animateImgBoxAfter;
+            }
+        }
+
+        .tab_list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: start;
+            align-items: center;
+            height: fit-content;
+            list-style-type: none;
+
+            li {
+                padding: 0px 26px;
+                line-height: 1.2;
+                word-break: keep-all;
+                white-space: nowrap;
+                margin: 20px 0 0 0;
+
+                &:not(:first-child) {
+                    border-left: 1px solid $main-gray;
+                }
+
+                a {
+                    color: $main-gray;
+                    transition: 0s;
+
+                    &.active {
+                        font-weight: 700;
+                        // color: #f69400;
+                    }
+
+                    @include media-breakpoint-up(md) {
+                        &:hover {
+                            text-decoration: none;
+                            color: $secondary;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .body {
+        margin-bottom: 150px;
+
+        .card {
+            margin-bottom: 40px;
+
+            a {
+                text-decoration: none;
+            }
+
+            box-shadow: 0 0 0 0;
+
+            .img_box {
+                @include size(100%, auto);
+                padding-bottom: 50%;
+                position: relative;
+                overflow: hidden;
+                cursor: pointer;
+                transition: 0.3s ease-in-out;
+
+                &::before {
+                    z-index: 2;
+                    content: "";
+                    width: 100%;
+                    height: 100%;
+                    background: -webkit-gradient(linear, left top, left bottom, from(rgba(0, 0, 0, 0)), to(#0f377e));
+                    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #0f377e 100%);
+                    opacity: 0.5;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    -webkit-transition: all 0.5s ease;
+                    transition: all 0.5s ease;
+                    cursor: pointer;
+
+                }
+
+                img {
+                    z-index: 1;
+                    @include size(100%, auto);
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transition: all 0.3s ease;
+                    transform: translate(-50%, -50%);
+                }
+
+                .title {
+                    z-index: 2;
+                    position: absolute;
+                    bottom: 15px;
+                    left: 0px;
+                    padding: 0 15px;
+                    color: white;
+
+                    span {
+                        font-size: 18px;
+                    }
+
+                    h1 {
+                        font-size: 40px;
+                        font-weight: 700;
+                        font-family: "Roboto Condensed", "Roboto", sans-serif;
+                        margin: 0;
+                    }
+                }
+            }
+
+            .content {
+
+                h1,
+                p {
+                    color: $main-gray;
+
+                }
+
+                h1 {
+                    font-size: 32px;
+                    margin-bottom: 15px;
+                }
+            }
+        }
+    }
+}
+
+@include media-breakpoint-down(lg) {
+    .service {
+        .head {
+            margin-bottom: 50px;
+        }
+
+        .body {
+            .card {
+                .img_box {
+                    .title {
+                        bottom: 15px;
+
+                        h1 {
+                            font-size: 32px;
+                        }
+
+                        span {
+                            font-size: 18px;
+                        }
+                    }
+                }
+
+                .content {
+                    h1 {
+                        font-size: 26px;
+                        margin-bottom: 10px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .service {
+        .head {
+            margin-bottom: 50px;
+
+        }
+
+        .body {
+            .card {
+                .img_box {
+
+                    padding-bottom: 67%;
+
+                    .title {
+                        h1 {
+                            font-size: 28px;
+                        }
+
+                        span {
+                            font-size: 16px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .service {
+        .head {
+            margin-bottom: 50px;
+        }
+
+        .body {
+            margin-bottom: 86px;
+
+            .card {
+                .img_box {
+                    padding-bottom: 86%;
+
+                    .title {
+                        h1 {
+                            font-size: 32px;
+                        }
+
+                        span {
+                            font-size: 18px;
+                        }
+                    }
+                }
+
+                .col-md-6+.col-md-6 {
+                    margin-top: 15px;
+                }
+
+                .content {
+                    h1 {
+                        font-size: 1.75rem;
+                        margin-bottom: 15px;
+                    }
+                }
+            }
+        }
+    }
+}

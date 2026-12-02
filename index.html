@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+    <!-- IE -->
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <!-- 取消 safari 電話連結 -->
+    <meta name="format-detection" content="telephone=no">
+
+    <title>凱斯整合行銷</title>
+    <!-- favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="img/favicon/site.webmanifest">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simplebar@5.3.6/dist/simplebar.css" />
+    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" type="text/css" media="all" href="css/style_index.css" />
+    <!-- 20220309 首頁英文版樣式css -->
+    <!-- <link rel="stylesheet" type="text/css" media="all" href="css/lang_en.css" /> -->
+    <script>
+        // 依照historystate來判斷要載入哪支css
+        // 假如沒有則添加historystate
+        let animate = history.state
+        var includeCss = function (url) {
+            var link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.type = "text/css";
+            link.href = url;
+            document.getElementsByTagName("head")[0].appendChild(link)
+        };
+        if (animate == null) {
+            includeCss("css/style_index.css");
+            // console.log("css/style_index.css")
+        } else if (animate !== null && animate.animate == "animated") {
+            includeCss("css/style_index_animated.css");
+            // console.log("css/style_index_animated.css")
+        } 
+    </script>
+</head>
+
+<body class="transition_none">
+
+    <!-- wrapper start -->
+    <div class="wrapper" style="pointer-events: none;">
+        <!-- <div class="wrapper"> -->
+        <!-- header start -->
+        <header>
+            <!-- <div class="logo d-none d-md-block">
+                <a href="./index.html">
+                    <img class="animate__animated animate__fadeIn d-none" src="img/ks_logo_header_gray.svg"
+                        alt="Kasser">
+                </a>
+            </div>
+            <div class="logo d-block d-md-none">
+                <a href="./index.html">
+                    <img class="animate__animated animate__fadeInLeft" src="img/ks_logo.png" alt="Kasser">
+                </a>
+            </div> -->
+            <!-- 20240423 logo img 改為picture -->
+            <div class="logo">
+                <a href="./index.html">
+                    <picture class="animate__animated animate__fadeIn">
+                        <source srcset="img/KS_Logo.png" media="(max-width: 991.98px)" />
+                        <img src="img/ks_logo_header_gray.svg" alt="Kasser" />
+                    </picture>
+                </a>
+            </div>
+            <!-- 由此d-none控制下方動畫啟動 index/layout.scss -->
+            <div class="right d-none">
+                <!-- 新增nav_list 20240411 -->
+                <div class="nav_list ">
+                    <ul>
+                        <li><a class="animate__animated animate__fadeInDown" style="animation-delay: 0.s;"
+                                href="./portfolio_list.html">凱斯案例</a></li>
+                        <li><a class="animate__animated animate__fadeInDown active" style="animation-delay: 0.1s;"
+                                href="./service.html">服務項目</a></li>
+                        <li><a class="animate__animated animate__fadeInDown" style="animation-delay: 0.2s;"
+                                href="./solutions_list.html">解決方案</a></li>
+                        <li><a class="animate__animated animate__fadeInDown" style="animation-delay: 0.3s;"
+                                href="./about_us.html">關於我們</a></li>
+                        <li><a class="animate__animated animate__fadeInDown" style="animation-delay: 0.4s;"
+                                href="./knowledge_base.html">知識庫</a></li>
+                        <li><a class="animate__animated animate__fadeInDown" style="animation-delay: 0.5s;"
+                                href="./contact.html">聯絡我們</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- 刪除 animate__animated animate__fadeInRight d-none -->
+                <!-- 桌機animate__fadeInUp/手機animate__fadeInRight 樣式選擇由layout.scss控制 -->
+                <div class="lang">
+                    <div class="current">
+                        EN
+                        <i class="arrow_white animate__animated animate__fadeIn"></i>
+                        <i class="arrow_gray animate__animated animate__fadeIn"></i>
+                    </div>
+                    <a href="#" class="change">繁中</a>
+                </div>
+                <!-- 刪除 d-none -->
+                <div class="nav_btn open">
+                    <img class="nav_btn_white animate__animated animate__fadeInRight" src="img/icon/nav_btn.svg" alt="">
+                    <img class="nav_btn_gray animate__animated animate__fadeInRight" src="img/icon/nav_btn_gray.svg"
+                        alt="">
+                </div>
+
+            </div>
+            <!-- 修改classname 20240411 -->
+            <nav class="nav_list_m">
+                <button class="close"></button>
+                <ul>
+                    <li><a href="./portfolio_list.html">凱斯案例</a></li>
+                    <li><a href="./service.html">服務項目</a></li>
+                    <li><a href="./solutions_list.html">解決方案</a></li>
+                    <li><a href="./about_us.html">關於我們</a></li>
+                    <li><a href="./knowledge_base.html">知識庫</a></li>
+                    <li><a href="./contact.html">聯絡我們</a></li>
+                    <li><a href="https://thailand-marketing.circles.tw/" target="_blank"><img class="tmts"
+                                src="img/tmts_logo.png" alt=""></a></li>
+                    <li><a href="https://www.circles.tw/" target="_blank"><img class="circlelinks"
+                                src="img/circlelinks_logo.svg" alt=""></a></li>
+                    <li><a href="https://wgp.circles.tw/" target="_blank"><img class="wgp" src="img/wgp_logo.png"
+                                alt=""></a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <!-- header end -->
+
+        <!-- 主要內容 start -->
+        <!-- <div class="parallax lock"> -->
+        <div class="parallax">
+            <main id="container2" class="parallax__group">
+
+                <!-- 動畫下層 start -->
+                <section class="banner parallax__layer parallax__layer--back">
+                    <img class="animate__animated animate__fadeIn" src="img/section1/section1_bg_1.png" alt="">
+                    <img rel="preload" class="img_tw d-none d-md-block animate__animated animate__fadeIn"
+                        src="img/section1/city_tw.png" alt="" style="top: -10%;">
+                    <img rel="preload" class="img_tw d-md-none animate__animated animate__fadeIn"
+                        src="img/section1/city_tw_m.png" alt="">
+                    <!-- 背景圖 768px以上  -->
+                    <div class="d-none d-md-block">
+                        <img class="th d-none animate__animated animate__fadeIn" src="img/section1/city_th.png" alt="">
+                        <img class="jp d-none animate__animated animate__fadeIn" src="img/section1/city_jp.png" alt="">
+                        <img class="my d-none animate__animated animate__fadeIn" src="img/section1/city_my.png" alt="">
+                        <img class="sg d-none animate__animated animate__fadeIn" src="img/section1/city_sg.png" alt="">
+                        <img class="vn d-none animate__animated animate__fadeIn" src="img/section1/city_vn.png" alt="">
+                        <img class="id d-none animate__animated animate__fadeIn" src="img/section1/city_id.png" alt="">
+                        <img class="img_tw_2 d-none animate__animated animate__fadeIn" src="img/section1/city_tw.png"
+                            alt="" style="top: -10%;">
+                    </div>
+                    <!-- 背景圖 767px以下  -->
+                    <div class="d-md-none">
+                        <img class="th d-none animate__animated animate__fadeIn" src="img/section1/city_th_m.png"
+                            alt="">
+                        <img class="jp d-none animate__animated animate__fadeIn" src="img/section1/city_jp_m.png"
+                            alt="">
+                        <img class="my d-none animate__animated animate__fadeIn" src="img/section1/city_my_m.png"
+                            alt="">
+                        <img class="sg d-none animate__animated animate__fadeIn" src="img/section1/city_sg_m.png"
+                            alt="">
+                        <img class="vn d-none animate__animated animate__fadeIn" src="img/section1/city_vn_m.png"
+                            alt="">
+                        <img class="id d-none animate__animated animate__fadeIn" src="img/section1/city_id_m.png"
+                            alt="">
+                        <img class="img_tw_2 d-none animate__animated animate__fadeIn" src="img/section1/city_tw_m.png"
+                            alt="">
+                    </div>
+                </section>
+                <!-- 動畫下層 end -->
+
+                <!-- 動畫上層 start -->
+                <div class="top parallax__layer parallax__layer--base" data-animate="banner">
+                    <div class="animate_box">
+                        <div class="logo_box">
+                            <img class="logo animate__animated animate__fadeIn" src="img/section1/ks logo_column.svg"
+                                alt="">
+                            <img class="light d-none animate__animated animate__fadeIn" src="img/section1/light.png"
+                                alt="">
+                            <div class="text two d-none animate__animated animate__fadeIn">
+
+                                <!-- 20220323 修改 中文版結構 START -->
+                                <p>我們為你提供</p><br>
+                                <h2>數位整合策略<span class="d-none d-sm-inline">、</span><br class="d-sm-none">跨國資源媒合<span
+                                        class="d-none d-sm-inline">、</span><br class="d-sm-none">商務拓銷服務</h2>
+                                <!-- 20220323 修改 中文版結構 END -->
+
+                                <!-- 英文版結構 -->
+                                <!-- <p>We provide you</p>
+                                <h2>Digital integration strategy,<br>cross-border resource matching,<br>and business expansion services.</h2> -->
+
+                            </div>
+                            <div class="disappear">
+                                <div class="text one d-none animate__animated animate__fadeIn">
+                                    <p>為什麼選擇我們？</p>
+                                </div>
+
+                                <!-- loading start -->
+                                <div class="loading_bar">
+                                    <div class="loading_inner"> </div>
+                                </div>
+                                <!-- loading end -->
+
+                                <!-- 各國名稱 start -->
+                                <div class="th d-none"><i>‧</i>ThaiLand</div>
+                                <div class="jp d-none"><i>‧</i>Japan</div>
+                                <div class="my d-none"><i>‧</i>Malaysia</div>
+                                <div class="sg d-none"><i>‧</i>Singapore</div>
+                                <div class="vn d-none"><i>‧</i>Vietnam</div>
+                                <div class="id d-none"><i>‧</i>Indonesia</div>
+                                <!-- 各國名稱 end -->
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+                <!-- 動畫上層 end -->
+                <!-- 20220121 新增假區塊 -->
+                <section class="fake_section parallax__layer parallax__layer--base">
+                </section>
+                <!-- 關於凱斯 start -->
+
+                <section class="about two parallax__layer parallax__layer--base" name="about">
+                    <div class="container row">
+                        <!-- 20220314 英文版 -->
+                        <div class="content_box col-12 col-md-6 col-xl-5" data-animate="contentBox">
+                            <!-- 中文版 -->
+                            <!-- <div class="content_box col-12 col-md-5" data-animate="contentBox"> -->
+                            <h2 class="title_box">
+                                <!-- 20220323 修改圖片解說文字 -->
+                                <img src="img/title/section2_title.svg" alt="關於凱斯 About Kasser">
+                            </h2>
+                            <!-- <div class="text_box" data-animate="fadeInUp">
+                                <p>凱斯整合行銷成立於2008年，提供品牌策略、網站設計、系統開發、數位社群、數位轉型與跨境拓展並顧問諮詢等服務。</p>
+                                <p>服務國家版圖除了台灣外，提供日本、泰國、馬來西亞、新加坡、印尼、越南等東南亞各國的跨境拓展服務，包括協助企業資源整合擴大商務網絡，提供最適合的整合解決方案，提高價值，協助客戶將其品牌或服務永續經營及發展的更具競爭力。</p>
+                            </div> -->
+                            <div class="text_box" data-animate="fadeInUp">
+                                <p>Established in 2008, Kasser Integrated M&C Co. LTD. provides brand marketing, website
+                                    design, system development, digital community, digital transformation, cross-border
+                                    expansion, and business consulting services.</p>
+                                <p>Besides services in Taiwan, we also boost up cross-border businesses in Japan,
+                                    Thailand, Malaysia, Singapore, Indonesia, Vietnam, and other Southeast Asian
+                                    countries. We can help integrate resources to expand business networks. With
+                                    customized integration solutions and sustainable business strategies, we can grow
+                                    your business to create a more competitive brand.</p>
+                            </div>
+                            <div class="btn_box">
+                                <a href="./about_us.html" alt="了解更多" class="negative_btn animate__delay-1s">了解更多</a>
+                                <a href="./contact.html" alt="與我們聯繫" class="negative_btn animate__delay-1s">與我們聯繫</a>
+                            </div>
+                        </div>
+                        <!-- 20220314 英文版  -->
+                        <div class="img_box col-12 col-md-6 col-xl-7">
+                            <!-- 中文版 -->
+                            <!-- <div class="img_box col-12 col-md-7"> -->
+                            <img src="img/about_1.png" alt="">
+                        </div>
+                    </div>
+                </section>
+                <!-- 關於凱斯 end -->
+
+                <!-- 服務項目 start -->
+                <section class="service parallax__layer parallax__layer--base" data-trigger="trigger" name="service"
+                    id="service">
+                    <div class="container row">
+                        <!-- 20220310 英文版 -->
+                        <div class="content_box col-12 col-md-6 col-xl-5" data-animate="contentBox">
+                            <!-- 中文版 -->
+                            <!-- <div class="content_box col-12 col-md-5" data-animate="contentBox"> -->
+                            <h2 class="title_box">
+                                <!-- 20220323 修改圖片解說文字 -->
+                                <img src="img/title/section3_title.svg" alt="服務項目 Our Services">
+                            </h2>
+                            <div class="text_box">
+                                <!-- <p>我們的服務包括數位行銷、網站系統建置、泰國行銷加速器、CiRCLELiNKS 跨境商務擴展等服務。</p>
+                                <p>我們的團隊成員擁有專業的品牌行銷整合以及系統開發建置經驗，豐富的本土和跨文化知識，嚴謹的執行能力，結合多元化的創意，能夠協助客戶不管在 TO B 或 TO C
+                                    端的客源找到引起注意的方向，進而提高目標族群對客戶的品牌或服務知名度/信任度提升，創造鏈結，讓客戶達成期許的目的。</p> -->
+                                <p>Our services include digital marketing, website system construction,
+                                    Thailand-Marketing Total Solution, CiRCLELiNKS cross-border business expansion, and
+                                    other services.</p>
+                                <p>Our team specializes in brand marketing integration, system development, and system
+                                    construction. With rich cross-cultural competence, rigorous execution capabilities,
+                                    and diversified ideas, our team can help businesses find target B2B or B2C customers
+                                    to improve brand credibility and achieve desired goals.</p>
+                            </div>
+                            <div class="btn_box">
+                                <a href="./service.html" alt="了解更多" class="negative_btn animate__delay-1s">了解更多</a>
+                                <a href="./contact.html" alt="與我們聯繫" class="negative_btn animate__delay-1s">與我們聯繫</a>
+                            </div>
+                        </div>
+                        <!-- 20220310 英文版  -->
+                        <div class="col-12 col-md-6 col-xl-7 row">
+                            <!-- 中文版 -->
+                            <!-- <div class="col-12 col-md-7 row"> -->
+                            <a href="./service_detail.html" class="col-6 p-2">
+                                <div class="card">
+                                    <div class="img_box">
+                                        <img src="img/our_services_1.png" alt="">
+                                    </div>
+                                    <div class="card_title">
+                                        <h3>數位行銷</h3>
+                                        <h3 class="en">Digital Marketing</h3>
+                                    </div>
+                                    <div class="shadow"></div>
+                                </div>
+                            </a>
+                            <a href="./service_detail.html" class="col-6 p-2">
+                                <div class="card">
+                                    <div class="img_box">
+                                        <img src="img/our_services_2.png" alt="">
+                                    </div>
+                                    <div class="card_title">
+                                        <h3>網站系統建置</h3>
+                                        <h3 class="en">Website and System construction</h3>
+                                    </div>
+                                    <div class="shadow"></div>
+                                </div>
+                            </a>
+                            <a href="./service_detail.html" class="col-6 p-2">
+                                <div class="card">
+                                    <div class="img_box">
+                                        <img src="img/our_services_3.png" alt="">
+                                    </div>
+                                    <div class="card_title">
+                                        <h3>泰國行銷加速器</h3>
+                                        <h3 class="en">Thailand-Marketing Total Solution</h3>
+                                    </div>
+                                    <div class="shadow"></div>
+                                </div>
+                            </a>
+                            <a href="./service_detail.html" class="col-6 p-2">
+                                <div class="card">
+                                    <div class="img_box">
+                                        <img src="img/our_services_4.png" alt="">
+                                    </div>
+                                    <div class="card_title">
+                                        <h3>跨境商務交流平台</h3>
+                                        <h3 class="en">CiRCLELiNKS</h3>
+                                    </div>
+                                    <div class="shadow"></div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+                <!-- 服務項目 end -->
+
+                <!-- 凱斯案例 start -->
+                <section class="case parallax__layer parallax__layer--base" name="case">
+                    <div class="container">
+                        <div class="content_box" data-animate="contentBox">
+                            <div class="title_box">
+                                <!-- 20220323 修改圖片解說文字 -->
+                                <img src="img/title/section4_title.svg" alt="凱斯案例 Our Cases">
+                            </div>
+                            <ul class="tab_list" data-simplebar data-simplebar-auto-hide="false">
+                                <li class="digitalMarketing active">數位行銷</li>
+                                <li class="brandImage">品牌形象設計</li>
+                                <li>網站系統建置</li>
+                                <li>泰國行銷加速器泰國行銷加速器泰國行銷加速器泰國行銷加速器泰國行銷加速器</li>
+                                <li>桌機版頁籤</li>
+                            </ul>
+                            <div class="btn_box">
+                                <a href="./portfolio_list.html" alt="了解更多"
+                                    class="negative_btn animate__delay-1s">了解更多</a>
+                                <a href="./contact.html" alt="與我們聯繫" class="negative_btn animate__delay-1s">與我們聯繫</a>
+                            </div>
+                        </div>
+
+                        <!-- 案例列表 start -->
+                        <div class="img_list digitalMarketing active" data-simplebar>
+                            <div class="img_row" data-animate="imgRow">
+                                <!-- 暫時填充物 -->
+                                <div style="width: 2000px; height: 100%;" class="temp"></div>
+                                <a href="./portfolio_detail.html" class="">
+                                    <div class="animate card animate__animated animate__fadeInRight">
+                                        <div class="img_box">
+                                            <img src="img/case_1.png" alt="" />
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="./portfolio_detail.html" class="">
+                                    <div class="animate card animate__animated animate__fadeInRight">
+                                        <div class="img_box">
+                                            <img src="img/case_2.png" alt="" />
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="./portfolio_detail.html" class="">
+                                    <div class="animate card animate__animated animate__fadeInRight">
+                                        <div class="img_box">
+                                            <img src="img/case_3.png" alt="" />
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="img_row">
+                                <a href="./portfolio_detail.html" class="">
+                                    <div class="animate card animate__animated animate__fadeInRight">
+                                        <div class="img_box">
+                                            <img src="img/case_3.png" alt="" />
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="./portfolio_detail.html" class="">
+                                    <div class="animate card animate__animated animate__fadeInRight">
+                                        <div class="img_box">
+                                            <img src="img/case_3.png" alt="" />
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="./portfolio_detail.html" class="">
+                                    <div class="animate card animate__animated animate__fadeInRight">
+                                        <div class="img_box">
+                                            <img src="img/case_3.png" alt="" />
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- 案例列表 end -->
+
+                        <!-- 案例列表 start -->
+                        <div class="img_list brandImage" data-simplebar>
+                            <div class="img_row" data-animate="imgRow">
+                                <!-- 暫時填充物 -->
+                                <div style="width: 2000px; height: 100%;" class="temp"></div>
+                                <a href="./portfolio_detail.html" class="">
+                                    <div class="animate card animate__animated animate__fadeInRight">
+                                        <div class="img_box">
+                                            <img src="img/case_1.png" alt="" />
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="./portfolio_detail.html" class="">
+                                    <div class="animate card animate__animated animate__fadeInRight">
+                                        <div class="img_box">
+                                            <img src="img/case_1.png" alt="" />
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="./portfolio_detail.html" class="">
+                                    <div class="animate card animate__animated animate__fadeInRight">
+                                        <div class="img_box">
+                                            <img src="img/case_1.png" alt="" />
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="img_row" data-animate="imgRow">
+                                <a href="./portfolio_detail.html" class="">
+                                    <div class="animate card animate__animated animate__fadeInRight">
+                                        <div class="img_box">
+                                            <img src="img/case_1.png" alt="" />
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="./portfolio_detail.html" class="">
+                                    <div class="animate card animate__animated animate__fadeInRight">
+                                        <div class="img_box">
+                                            <img src="img/case_1.png" alt="" />
+                                        </div>
+                                    </div>
+                                </a>
+                                <a href="./portfolio_detail.html" class="">
+                                    <div class="animate card animate__animated animate__fadeInRight">
+                                        <div class="img_box">
+                                            <img src="img/case_1.png" alt="" />
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- 案例列表 end -->
+
+                    </div>
+                </section>
+                <!-- 凱斯案例 end -->
+
+                <!-- 解決方案 start -->
+                <section class="solution parallax__layer parallax__layer--base" name="solution">
+                    <div class="container row flex-sm-row-reverse">
+                        <div class="content_box col-12 col-md-6" data-animate="contentBox">
+                            <h2 class="title_box">
+                                <!-- 20220323 修改圖片解說文字 -->
+                                <img class="d-md-block d-none" src="img/title/section5_title.svg" alt="解決方案 Solutions">
+                                <img class="d-md-none d-block" src="img/title/section5_title.svg" alt="解決方案 Solutions">
+                            </h2>
+                            <ul class="type_list">
+                                <li class="active">
+                                    <span>01</span>
+                                    <h3>數位行銷</h3>
+                                    <ul class="question_list">
+                                        <li><a href="./solutions_detail.html" alt="">Is this legal at all?</a></li>
+                                        <li><a href="./solutions_detail.html" alt="">Why is it impossible to earn
+                                                constantly and a lot at one company?</a></li>
+                                        <li><a href="./solutions_detail.html" alt="">Why such a high percentage of
+                                                profit?</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <span>02</span>
+                                    <h3>品牌形象設計</h3>
+                                    <ul class="question_list">
+                                        <li><a href="./solutions_detail.html" alt="">Is this legal at all?</a></li>
+                                        <li><a href="./solutions_detail.html" alt="">Why is it impossible to earn
+                                                constantly and a lot at one company?</a></li>
+                                        <li><a href="./solutions_detail.html" alt="">Why such a high percentage of
+                                                profit?</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <span>03</span>
+                                    <h3>跨境資源整合</h3>
+                                    <ul class="question_list">
+                                        <li><a href="./solutions_detail.html" alt="">Is this legal at all?</a></li>
+                                        <li><a href="./solutions_detail.html" alt="">Why is it impossible to earn
+                                                constantly and a lot at one company?</a></li>
+                                        <li><a href="./solutions_detail.html" alt="">Why such a high percentage of
+                                                profit?</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <span>04</span>
+                                    <h3>網站建置</h3>
+                                    <ul class="question_list">
+                                        <li><a href="./solutions_detail.html" alt="">Is this legal at all?</a></li>
+                                        <li><a href="./solutions_detail.html" alt="">Why is it impossible to earn
+                                                constantly and a lot at one company?</a></li>
+                                        <li><a href="./solutions_detail.html" alt="">Why such a high percentage of
+                                                profit?</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <div class="btn_box">
+                                <a href="./solutions_list.html" alt="了解更多"
+                                    class="negative_btn animate__delay-1s">了解更多</a>
+                                <a href="./contact.html" alt="與我們聯繫" class="negative_btn animate__delay-1s">與我們聯繫</a>
+                            </div>
+                        </div>
+                        <div class="img_box col-12 col-md-6">
+                            <img src="img/solutions.png" alt="解決方案圖片">
+                        </div>
+                    </div>
+                </section>
+                <!-- 解決方案 end -->
+
+                <!-- 聯絡我們 start -->
+                <section class="contact two parallax__layer parallax__layer--base" name="contact">
+                    <div class="container row">
+                        <div class="content_box col-12 col-md-5" data-animate="contentBox">
+                            <h2 class="title_box">
+                                <!-- 20220323 修改圖片解說文字 -->
+                                <img src="img/title/section6_title.svg" alt="聯絡我們 Contact Us">
+                            </h2>
+                            <div class="text_box">
+                                <p>有行動沒願景只是消磨時間，有願景沒行動只是做白日夢，但願景與行動俱在可以改變世界，所以現在就聯絡我們吧！<br>
+                                    我們的服務據點不只是在台灣，還有分布在泰國、馬來西亞。</p>
+                                <ul>
+                                    <li><span class="email"></span><a
+                                            href="mailto:service@ks-design.com">service@ks-design.com</a></li>
+                                    <li><span class="phone"></span><a href="tel:+886 287716606">+886 287716606</a></li>
+                                    <li><span class="fax"></span><a href="tel:13622178579">13622178579</a></li>
+                                    <li><span class="address"></span> 105台北市松山區南京東路三段346號4樓（405室）</li>
+                                </ul>
+                            </div>
+                            <div class="btn_box">
+                                <a href="./contact.html" alt="與我們聯繫" class="negative_btn animate__delay-1s">與我們聯繫</a>
+                            </div>
+                        </div>
+                        <div class="img_box col-12 col-md-7">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3039.4047775430568!2d121.54694025492557!3d25.051654664042918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442abe7ff2a8975%3A0x33dff12972c9cbe0!2z5Yex5pav5pW05ZCI6KGM6Yq36Kit6KiI!5e0!3m2!1szh-TW!2stw!4v1639547581302!5m2!1szh-TW!2stw"
+                                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </section>
+                <!-- 聯絡我們 end -->
+                <!-- 20220121 新增假區塊 -->
+                <section class="fake_section last parallax__layer parallax__layer--base">
+                </section>
+                <!-- end line -->
+                <div class="end"></div>
+                <!-- end line -->
+            </main>
+
+            <!-- 20220318 修改 START -->
+            <!-- static 廣告/最新消息 按鈕 start -->
+            <div class="info_trigger d-md-none position-static">
+                <button class="ad_btn">廣告合作</button>
+                <button class="news_btn"><i></i>最新消息</button>
+            </div>
+            <!-- static 廣告/最新消息 按鈕 end -->
+            <!-- 20220318 修改 END -->
+
+            <!-- 手機板footer -->
+            <footer class="footer d-md-none d-flex">
+                <div class="left">
+                    <a href="./contact.html" alt="聯絡我們">聯絡我們</a>
+                    <p> <!-- 20240422 修改年分 -->
+                        © 2024 KASSER Integrated M&C Co, LTD</p>
+                </div>
+                <div class=""></div>
+            </footer>
+
+        </div>
+        <!-- 主要內容 end -->
+
+        <!-- 20220318 新增 START -->
+        <!-- fixed 廣告/最新消息 按鈕 start -->
+        <div class="info_trigger d-md-none position-fixed">
+            <button class="ad_btn">廣告合作</button>
+            <button class="news_btn"><i></i>最新消息</button>
+        </div>
+        <!-- fixed 廣告/最新消息 按鈕 end -->
+        <!-- 20220318 新增 END -->
+
+        <!-- footer start -->
+        <footer class="d-md-flex d-none">
+            <div class="left animate__animated animate__fadeInLeft d-none">
+                <a href="./contact.html" alt="聯絡我們">聯絡我們</a>
+                <p> <!-- 20240422 修改年分 -->
+                    © 2024 KASSER Integrated M&C Co, LTD</p>
+            </div>
+            <a href="#about" class="right animate__animated animate__fadeInRight d-none" alt="next section">
+                <div class="arrow"></div>
+                <div class="text">scroll</div>
+            </a>
+        </footer>
+        <!-- footer end -->
+
+
+    </div>
+    <!-- wrapper end -->
+
+
+    <!-- jquery -->
+    <script src="js/libs/jquery-3.6.0.min.js"></script>
+    <!-- slider -->
+    <script src="js/libs/slick/slick.min.js"></script>
+    <!-- scrollbar 美化 -->
+    <script src="js/libs/simplebar-3.5.6.min.js"></script>
+    <!-- 主視覺動畫控制 -->
+    <!-- <script src="js/animate.js"></script> -->
+    <!-- 共用js -->
+    <script src="js/common.js"></script>
+    <!-- UI互動 -->
+    <script src="js/index.js"></script>
+
+    <script>
+
+        $(function () {
+            function handleTouchMove(e) {
+                e.preventDefault();
+            }
+            document.addEventListener('touchmove', handleTouchMove, { passive: false });
+            setTimeout(() => {
+                document.removeEventListener('touchmove', handleTouchMove, { passive: false });
+            }, 5000)
+        })
+
+
+    </script>
+</body>
+
+</html>

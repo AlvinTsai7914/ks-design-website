@@ -1,0 +1,207 @@
+main section.knowledge_base {
+    height: auto;
+
+}
+
+.knowledge_base {
+    .head {
+        text-align: end;
+        margin-bottom: 50px;
+
+        .tab_list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: end;
+            align-items: center;
+            height: fit-content;
+            list-style-type: none;
+
+            li {
+                padding: 0px;
+                line-height: 1.2;
+                word-break: keep-all;
+                white-space: nowrap;
+                margin: 15px 0;
+
+                &:not(:first-child) {
+                    border-left: 1px solid $main-gray;
+                }
+
+                a {
+                    padding: 0px 24px;
+                    color: $main-gray;
+                    transition: 0s;
+
+                    &.active {
+                        font-weight: 700;
+                        // color: #f69400;
+                    }
+
+                    @include media-breakpoint-up(md) {
+                        &:hover {
+                            text-decoration: none;
+                            color: $secondary;
+                        }
+                    }
+                }
+            }
+        }
+
+        .img_box {
+            @include size(100%, auto);
+            padding-bottom: 62%;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s ease-in-out;
+            display: none;
+
+            &::before {
+                z-index: 2;
+                content: "";
+                width: 100%;
+                height: 100%;
+                background: -webkit-gradient(linear, left top, left bottom, from(rgba(0, 0, 0, 0)), to(#0f377e));
+                background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, #0f377e 100%);
+                opacity: 0.5;
+                position: absolute;
+                top: 0;
+                left: 0;
+                -webkit-transition: all 0.5s ease;
+                transition: all 0.5s ease;
+                cursor: pointer;
+            }
+
+            img {
+                z-index: 1;
+                @include size(100%, auto);
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transition: all 0.3s ease;
+                transform: translate(-50%, -50%);
+            }
+
+            h1 {
+                z-index: 2;
+                position: absolute;
+                bottom: 15px;
+                left: 0px;
+                padding: 0 15px;
+                color: white;
+                font-size: 32px;
+                margin: 0;
+            }
+        }
+    }
+
+    .body {
+        margin-bottom: 60px;
+
+        .card {
+            border-radius: 0px;
+            box-shadow: none;
+            margin-bottom: 40px;
+
+            a {
+                text-decoration: none;
+                color: $main-gray;
+            }
+        }
+
+        .img_box {
+            @include size(100%, auto);
+            padding-bottom: 68.75%;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s ease;
+
+            img {
+                z-index: 1;
+                @include size(100%, auto);
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transition: all 0.3s ease;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .class {
+            width: fit-content;
+            padding: 0 12px;
+            border: 1px solid $main-gray;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            h2 {
+                font-size: 18px;
+                font-weight: 300;
+                margin-bottom: 0;
+            }
+        }
+    }
+
+}
+
+
+@include media-breakpoint-down(sm) {
+    .knowledge_base {
+        padding-top: 0px;
+
+        .head {
+            margin-bottom: 20px;
+
+            .tab_list {
+                li {
+                    a {
+                        padding: 0 10px;
+                    }
+                }
+            }
+        }
+
+        .body {
+            .row {
+                margin-bottom: 40px;
+            }
+
+            .card {
+                margin: 0 15px;
+                padding: 15px 0;
+                border-top: 1px solid $main-gray;
+
+                &:last-child {
+                    border-bottom: 1px solid $main-gray;
+                }
+            }
+
+            .content {
+                h2 {
+                    font-size: 16px;
+                    line-height: 1.5;
+                }
+            }
+        }
+    }
+
+}
+
+@include media-breakpoint-down(xs) {
+    .knowledge_base {
+        .head {
+            .tab_list {
+                li {
+                    a {
+                        padding: 0 10px;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,32 @@
+// bootstrap 設定
+@import './bootstrap-4.6.1/functions.scss';
+@import './page/variable';
+@import './bootstrap-4.6.1/variables';
+@import './bootstrap-4.6.1/bootstrap.scss';
+
+// slick
+@import './slick/slick.scss';
+@import './slick/slick-theme.scss';
+
+// 基礎設定
+@import './custom-mixins';
+@import './global';
+@import './part';
+@import './page/animate';
+@import './page/layout';
+
+// 各頁面
+@import './page/about_us';
+@import './page/contact';
+@import './page/404';
+@import './page/portfolio_list';
+@import './page/portfolio_detail';
+@import './page/service';
+@import './page/knowledge_base';
+@import './page/knowledge_detail';
+@import './page/solutions_list';
+
+// 編輯器
+@import './page';
+
+
