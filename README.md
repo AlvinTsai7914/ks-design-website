@@ -2,7 +2,7 @@
 
 > 任職於凱斯整合行銷期間參與開發的官方網站前端。此 repo 僅收錄前端靜態頁面，作為個人作品展示。
 
-- 🔗 線上 Demo：`https://<你的帳號>.github.io/ks-design-website/`
+- 🔗 線上 Demo：<https://alvintsai7914.github.io/ks-design-website/>
 - 🌐 正式站：<https://ks-design.com.tw/>
 
 <!-- 截圖：把首頁截圖放到 docs/screenshot-index.png 後取消下一行註解 -->
